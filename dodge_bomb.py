@@ -64,6 +64,15 @@ def check_bound(obj_rct):
 
 #     time.sleep(5)
 def gameover(screen: pg.Surface) -> None:
+    """
+     Game Over画面を表示する関数
+    
+    引数：
+        screen : 画面Surface
+    
+    戻り値：
+        なし
+    """
     black = pg.Surface((WIDTH, HEIGHT))
     black.fill((0, 0, 0))
     black.set_alpha(150)
