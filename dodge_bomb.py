@@ -45,6 +45,26 @@ def gameover(screen: pg.Surface) -> None:
 
     time.sleep(5)
 
+def init_bb_imgs():
+    bb_imgs = []
+    bb_accs = []
+
+    for r in range(1, 11):
+        bb_img = pg.Surface((20*r, 20*r))
+        pg.draw.circle(
+            bb_img,
+            (255, 0, 0),
+            (10*r, 10*r),
+            10*r
+        )
+        bb_img.set_colorkey((0, 0, 0))
+
+        bb_imgs.append(bb_img)
+
+    bb_accs = [a for a in range(1, 11)]
+
+    return bb_imgs, bb_accs
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -52,9 +72,11 @@ def main():
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
-    bb_img = pg.Surface((20, 20))
-    pg.draw.circle(bb_img, (255, 0, 0), (10, 10), 10)
-    bb_img.set_colorkey((0, 0, 0))
+    # bb_img = pg.Surface((20, 20))
+    # pg.draw.circle(bb_img, (255, 0, 0), (10, 10), 10)
+    # bb_img.set_colorkey((0, 0, 0))
+    bb_imgs, bb_accs = init_bb_imgs()
+    bb_img = bb_imgs[0]
 
     bb_rct = bb_img.get_rect()
     bb_rct.center = random.randint(0, WIDTH), random.randint(0, HEIGHT)
@@ -68,7 +90,12 @@ def main():
             if event.type == pg.QUIT: 
                 return
         screen.blit(bg_img, [0, 0]) 
-        
+        bb_img = bb_imgs[min(tmr//500, 9)]
+        avx = vx * bb_accs[min(tmr//500, 9)]
+        avy = vy * bb_accs[min(tmr//500, 9)]
+        bb_rct.width = bb_img.get_rect().width
+        bb_rct.height = bb_img.get_rect().height
+
         key_lst = pg.key.get_pressed()
         #sum_mv = [0, 0]
         # if key_lst[pg.K_UP]:
@@ -94,7 +121,8 @@ def main():
         if not all(check_bound(kk_rct)):
             kk_rct.center = old_center
         #kk_rct.move_ip(sum_mv)
-        bb_rct.move_ip(vx, vy)
+        #bb_rct.move_ip(vx, vy)
+        bb_rct.move_ip(avx, avy)
         yoko, tate = check_bound(bb_rct)
 
         if not yoko:
