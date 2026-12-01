@@ -31,6 +31,7 @@ def check_bound(obj_rct):
     return yoko, tate
 
 
+
 def gameover(screen: pg.Surface) -> None:
     """
      Game Over画面を表示する関数
@@ -105,14 +106,7 @@ def init_bb_imgs():
 
     return bb_imgs, bb_accs
 
-# def get_kk_imgs():
-#     return {
-#         (0, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
-#         (+5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),      # 右
-#         (-5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 180, 0.9),    # 左
-#         (0, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 90, 0.9),     # 上
-#         (0, +5): pg.transform.rotozoom(pg.image.load("fig/3.png"), -90, 0.9),    # 下
-#     }
+
 def get_kk_imgs():
     """
     移動方向に対応するこうかとん画像を生成する関数
