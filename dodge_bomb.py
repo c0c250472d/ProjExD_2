@@ -87,6 +87,20 @@ def get_kk_imgs():
         (+5, +5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 315, 0.9),
     }
 
+def calc_orientation(org: pg.Rect, dst: pg.Rect):
+    """
+    爆弾からこうかとんへの方向ベクトルを計算
+    """
+    x_diff = dst.centerx - org.centerx
+    y_diff = dst.centery - org.centery
+
+    norm = (x_diff**2 + y_diff**2) ** 0.5
+
+    if norm == 0:
+        return 0, 0
+
+    return 5 * x_diff / norm, 5 * y_diff / norm
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -104,7 +118,7 @@ def main():
     bb_rct = bb_img.get_rect()
     bb_rct.center = random.randint(0, WIDTH), random.randint(0, HEIGHT)
 
-    vx, vy = +5, +5
+    #vx, vy = +5, +5
 
     clock = pg.time.Clock()
     tmr = 0
@@ -114,6 +128,7 @@ def main():
                 return
         screen.blit(bg_img, [0, 0]) 
         bb_img = bb_imgs[min(tmr//500, 9)]
+        vx, vy = calc_orientation(bb_rct, kk_rct)
         avx = vx * bb_accs[min(tmr//500, 9)]
         avy = vy * bb_accs[min(tmr//500, 9)]
         bb_rct.width = bb_img.get_rect().width
@@ -157,13 +172,13 @@ def main():
         #kk_rct.move_ip(sum_mv)
         #bb_rct.move_ip(vx, vy)
         bb_rct.move_ip(avx, avy)
-        yoko, tate = check_bound(bb_rct)
+        # yoko, tate = check_bound(bb_rct)
 
-        if not yoko:
-            vx *= -1
+        # if not yoko:
+        #     vx *= -1
 
-        if not tate:
-            vy *= -1
+        # if not tate:
+        #     vy *= -1
         if kk_rct.colliderect(bb_rct):
             gameover(screen)
             return
