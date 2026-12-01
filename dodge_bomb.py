@@ -76,6 +76,8 @@ def main():
 
         if not tate:
             vy *= -1
+        if kk_rct.colliderect(bb_rct):
+            return
 
         screen.blit(bb_img, bb_rct)
         screen.blit(kk_img, kk_rct)
