@@ -29,39 +29,76 @@ def check_bound(obj_rct):
 
     return yoko, tate
 
+# def gameover(screen: pg.Surface) -> None:
+#     """
+#     Game Over画面を表示する関数
+
+#     引数：
+#         screen : 画面Surface
+
+#     戻り値：
+#         なし
+#     """
+#     black = pg.Surface((WIDTH, HEIGHT))
+#     black.fill((0, 0, 0))
+#     black.set_alpha(200)
+
+#     font = pg.font.Font(None, 80)
+#     txt = font.render("Game Over", True, (255, 255, 255))
+#     txt_rct = txt.get_rect()
+#     txt_rct.center = (WIDTH//2, HEIGHT//2)
+
+#     cry_img = pg.transform.rotozoom(
+#         pg.image.load("fig/8.png"),
+#         0,
+#         1.0
+#     )
+#     cry_rct = cry_img.get_rect()
+#     cry_rct.center = (WIDTH//2, HEIGHT//2 - 100)
+
+#     black.blit(cry_img, cry_rct)
+#     black.blit(txt, txt_rct)
+
+#     screen.blit(black, (0, 0))
+#     pg.display.update()
+
+#     time.sleep(5)
 def gameover(screen: pg.Surface) -> None:
-    """
-    Game Over画面を表示する関数
-
-    引数：
-        screen : 画面Surface
-
-    戻り値：
-        なし
-    """
     black = pg.Surface((WIDTH, HEIGHT))
     black.fill((0, 0, 0))
-    black.set_alpha(200)
+    black.set_alpha(150)
 
+    # Game Over文字
     font = pg.font.Font(None, 80)
     txt = font.render("Game Over", True, (255, 255, 255))
     txt_rct = txt.get_rect()
     txt_rct.center = (WIDTH//2, HEIGHT//2)
 
-    cry_img = pg.transform.rotozoom(
+    # 左のこうかとん
+    cry_img_l = pg.transform.rotozoom(
         pg.image.load("fig/8.png"),
         0,
-        1.0
+        0.9
     )
-    cry_rct = cry_img.get_rect()
-    cry_rct.center = (WIDTH//2, HEIGHT//2 - 100)
+    cry_rct_l = cry_img_l.get_rect()
+    cry_rct_l.center = (WIDTH//2 - 170, HEIGHT//2)
 
-    black.blit(cry_img, cry_rct)
-    black.blit(txt, txt_rct)
+    # 右のこうかとん
+    cry_img_r = pg.transform.flip(cry_img_l, True, False)
+    cry_rct_r = cry_img_r.get_rect()
+    cry_rct_r.center = (WIDTH//2 + 170, HEIGHT//2)
 
+    # 黒背景
     screen.blit(black, (0, 0))
-    pg.display.update()
 
+    # 左右こうかとん
+    screen.blit(cry_img_l, cry_rct_l)
+    screen.blit(cry_img_r, cry_rct_r)
+
+    # Game Over
+    screen.blit(txt, txt_rct)
+
+    pg.display.update()
     time.sleep(5)
 
 def init_bb_imgs():
