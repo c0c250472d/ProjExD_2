@@ -65,11 +65,34 @@ def init_bb_imgs():
 
     return bb_imgs, bb_accs
 
+# def get_kk_imgs():
+#     return {
+#         (0, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
+#         (+5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),      # 右
+#         (-5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 180, 0.9),    # 左
+#         (0, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 90, 0.9),     # 上
+#         (0, +5): pg.transform.rotozoom(pg.image.load("fig/3.png"), -90, 0.9),    # 下
+#     }
+def get_kk_imgs():
+    return {
+        (0, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
+
+        (+5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
+        (+5, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 45, 0.9),
+        (0, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 90, 0.9),
+        (-5, -5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 135, 0.9),
+        (-5, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 180, 0.9),
+        (-5, +5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 225, 0.9),
+        (0, +5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 270, 0.9),
+        (+5, +5): pg.transform.rotozoom(pg.image.load("fig/3.png"), 315, 0.9),
+    }
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     bg_img = pg.image.load("fig/pg_bg.jpg")    
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
+    kk_imgs = get_kk_imgs()
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
     # bb_img = pg.Surface((20, 20))
@@ -112,12 +135,23 @@ def main():
             pg.K_LEFT: (-5, 0),
             pg.K_RIGHT: (+5, 0),
     }
-        old_center = kk_rct.center
+        # old_center = kk_rct.center
         
+        # for key, mv in DELTA.items():
+        #     if key_lst[key]:
+        #         kk_rct.move_ip(mv)
+        old_center = kk_rct.center
+        sum_mv = [0, 0]
+
         for key, mv in DELTA.items():
             if key_lst[key]:
-                kk_rct.move_ip(mv)
+                sum_mv[0] += mv[0]
+                sum_mv[1] += mv[1]
 
+        kk_rct.move_ip(sum_mv)
+
+        if tuple(sum_mv) in kk_imgs:
+            kk_img = kk_imgs[tuple(sum_mv)]
         if not all(check_bound(kk_rct)):
             kk_rct.center = old_center
         #kk_rct.move_ip(sum_mv)
