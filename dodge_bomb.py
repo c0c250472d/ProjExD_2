@@ -7,6 +7,17 @@ import random
 WIDTH, HEIGHT = 1100, 650
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
+def check_bound(obj_rct):
+    yoko = True
+    tate = True
+
+    if obj_rct.left < 0 or WIDTH < obj_rct.right:
+        yoko = False
+
+    if obj_rct.top < 0 or HEIGHT < obj_rct.bottom:
+        tate = False
+
+    return yoko, tate
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -48,11 +59,24 @@ def main():
             pg.K_LEFT: (-5, 0),
             pg.K_RIGHT: (+5, 0),
     }
+        old_center = kk_rct.center
+        
         for key, mv in DELTA.items():
             if key_lst[key]:
                 kk_rct.move_ip(mv)
+
+        if not all(check_bound(kk_rct)):
+            kk_rct.center = old_center
         #kk_rct.move_ip(sum_mv)
         bb_rct.move_ip(vx, vy)
+        yoko, tate = check_bound(bb_rct)
+
+        if not yoko:
+            vx *= -1
+
+        if not tate:
+            vy *= -1
+
         screen.blit(bb_img, bb_rct)
         screen.blit(kk_img, kk_rct)
         pg.display.update()
