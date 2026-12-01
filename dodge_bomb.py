@@ -8,6 +8,16 @@ WIDTH, HEIGHT = 1100, 650
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 def check_bound(obj_rct):
+    """
+    画面内外判定関数
+
+    引数：
+        obj_rct : Rectオブジェクト
+
+    戻り値：
+        (横方向判定, 縦方向判定)
+        画面内ならTrue、画面外ならFalse
+    """
     yoko = True
     tate = True
 
@@ -20,6 +30,15 @@ def check_bound(obj_rct):
     return yoko, tate
 
 def gameover(screen: pg.Surface) -> None:
+    """
+    Game Over画面を表示する関数
+
+    引数：
+        screen : 画面Surface
+
+    戻り値：
+        なし
+    """
     black = pg.Surface((WIDTH, HEIGHT))
     black.fill((0, 0, 0))
     black.set_alpha(200)
@@ -46,6 +65,13 @@ def gameover(screen: pg.Surface) -> None:
     time.sleep(5)
 
 def init_bb_imgs():
+    """
+    爆弾画像リストと加速度リストを生成する関数
+
+    戻り値：
+        bb_imgs : 爆弾画像リスト
+        bb_accs : 加速度リスト
+    """
     bb_imgs = []
     bb_accs = []
 
@@ -74,6 +100,13 @@ def init_bb_imgs():
 #         (0, +5): pg.transform.rotozoom(pg.image.load("fig/3.png"), -90, 0.9),    # 下
 #     }
 def get_kk_imgs():
+    """
+    移動方向に対応するこうかとん画像を生成する関数
+
+    戻り値：
+        移動方向をキー、
+        こうかとん画像を値とする辞書
+    """
     return {
         (0, 0): pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9),
 
@@ -89,7 +122,14 @@ def get_kk_imgs():
 
 def calc_orientation(org: pg.Rect, dst: pg.Rect):
     """
-    爆弾からこうかとんへの方向ベクトルを計算
+    爆弾からこうかとんへの方向ベクトルを計算する関数
+
+    引数：
+        org : 爆弾Rect
+        dst : こうかとんRect
+
+    戻り値：
+        (vx, vy)方向ベクトル
     """
     x_diff = dst.centerx - org.centerx
     y_diff = dst.centery - org.centery
